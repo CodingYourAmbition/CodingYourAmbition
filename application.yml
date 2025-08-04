@@ -1,0 +1,46 @@
+# Spring Boot配置文件
+# 方法五：通过配置文件设置日期时间格式
+
+spring:
+  # Jackson配置
+  jackson:
+    # 日期格式化
+    date-format: yyyy-MM-dd HH:mm:ss
+    # 时区设置
+    time-zone: GMT+8
+    # 序列化配置
+    serialization:
+      # 将日期写为时间戳
+      write-dates-as-timestamps: false
+    # 反序列化配置  
+    deserialization:
+      # 允许未知属性
+      fail-on-unknown-properties: false
+
+  # 数据源配置（示例）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/test?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8
+    username: root
+    password: password
+
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# 日志配置
+logging:
+  level:
+    com.example: debug
+    org.springframework.web: debug
